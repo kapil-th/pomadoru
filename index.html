@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17221d">
+  <title>Pomadoru | Focus workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#main-content" aria-label="Pomadoru home">
+        <span class="brand-mark">P</span>
+        <span>pomadoru</span>
+      </a>
+      <div class="topbar-meta">
+        <span class="date-label" id="todayLabel"></span>
+        <button class="icon-button" id="settingsButton" type="button" aria-label="Open timer settings" title="Timer settings">Settings</button>
+      </div>
+    </header>
+
+    <main id="main-content" class="workspace">
+      <section class="welcome-row" aria-labelledby="pageTitle">
+        <div>
+          <p class="eyebrow">YOUR LITTLE FOCUS DESK</p>
+          <h1 id="pageTitle">A little progress,<br><em>one pom at a time.</em></h1>
+        </div>
+        <div class="day-summary" aria-label="Task summary">
+          <span class="summary-number" id="completedCount">0</span>
+          <span>of <strong id="totalCount">0</strong> tasks complete</span>
+        </div>
+      </section>
+
+      <div class="dashboard-grid">
+        <section class="tasks-panel" aria-labelledby="tasksHeading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THE DAY AHEAD</p>
+              <h2 id="tasksHeading">Your tasks</h2>
+            </div>
+            <button class="primary-button" id="addTaskButton" type="button"><span aria-hidden="true">+</span> Add task</button>
+          </div>
+
+          <div class="task-toolbar">
+            <label class="search-box">
+              <span class="sr-only">Search tasks</span>
+              <span aria-hidden="true">⌕</span>
+              <input id="searchInput" type="search" placeholder="Search your tasks..." autocomplete="off">
+            </label>
+            <div class="filter-tabs" role="tablist" aria-label="Task status filter">
+              <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">All <span id="allCount">0</span></button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="active">Active <span id="activeCount">0</span></button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="completed">Done <span id="doneCount">0</span></button>
+            </div>
+          </div>
+
+          <div class="smart-filters" role="tablist" aria-label="Task date views">
+            <button class="smart-filter is-active" type="button" role="tab" aria-selected="true" data-smart-filter="all">Everything</button>
+            <button class="smart-filter" type="button" role="tab" aria-selected="false" data-smart-filter="today">Today</button>
+            <button class="smart-filter" type="button" role="tab" aria-selected="false" data-smart-filter="upcoming">Upcoming</button>
+            <button class="smart-filter" type="button" role="tab" aria-selected="false" data-smart-filter="overdue">Overdue</button>
+            <span class="toolbar-spacer"></span>
+            <button class="text-button" id="exportButton" type="button">Export</button>
+            <label class="text-button import-button">Import <input id="importInput" type="file" accept="application/json"></label>
+          </div>
+
+          <div class="list-meta">
+            <span id="listLabel">All tasks</span>
+            <label class="sort-select">Sort by
+              <select id="sortSelect" aria-label="Sort tasks">
+                <option value="priority">Priority</option>
+                <option value="dueDate">Due date</option>
+                <option value="created">Recently added</option>
+              </select>
+            </label>
+          </div>
+          <div id="taskList" class="task-list" aria-live="polite"></div>
+          <section class="stats-module" aria-labelledby="statsHeading">
+            <div>
+              <p class="eyebrow">YOUR RHYTHM</p>
+              <h2 id="statsHeading">Keep the momentum.</h2>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-item"><strong id="weekSessions">0</strong><span>sessions completed</span></div>
+              <div class="stat-item"><strong id="weekTasks">0</strong><span>tasks finished</span></div>
+              <div class="week-bars" aria-label="Focus sessions this week"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </section>
+        </section>
+
+        <aside class="focus-panel" aria-labelledby="focusHeading">
+          <div class="focus-topline"><span class="live-dot"></span><span>FOCUS TIMER</span><button class="text-button" id="openSettingsLink" type="button">Configure</button></div>
+          <div class="focus-content">
+            <p class="phase-label" id="phaseLabel">FOCUS SESSION</p>
+            <h2 id="focusHeading">Stay with it.</h2>
+            <p class="focus-task" id="focusTask">Choose a task to begin a focused session.</p>
+            <div class="timer-ring" id="timerRing" style="--progress: 0deg" aria-label="Timer progress">
+              <div class="timer-face"><span id="timerDisplay">25:00</span><div class="session-dots" id="sessionDots" aria-label="Pomodoro sessions in this cycle"></div><small id="sessionLabel">SESSION 1 / 4</small></div>
+            </div>
+            <div class="timer-controls">
+              <button class="timer-main-button" id="timerMainButton" type="button"><span aria-hidden="true">▶</span> Start focus</button>
+              <button class="secondary-button" id="resetTimerButton" type="button">Reset</button>
+              <button class="secondary-button" id="skipTimerButton" type="button">Skip</button>
+            </div>
+            <div class="focus-footer"><span id="cycleLabel">0 sessions completed today</span><span class="keyboard-hint">Space to start / pause</span></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="task-dialog" id="taskDialog" aria-labelledby="dialogTitle">
+    <form id="taskForm" method="dialog">
+      <div class="dialog-header"><div><p class="eyebrow">TASK DETAILS</p><h2 id="dialogTitle">Add a task</h2></div><button class="close-button" id="closeTaskButton" type="button" aria-label="Close task form">×</button></div>
+      <input id="taskId" type="hidden">
+      <label class="field full-width">Task name <input id="taskTitle" name="title" required maxlength="120" placeholder="What needs your attention?"></label>
+      <div class="form-grid">
+        <label class="field">Priority <select id="taskPriority" name="priority"><option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low</option></select></label>
+        <label class="field">Due date <input id="taskDueDate" name="dueDate" type="date"></label>
+        <label class="field">Category <input id="taskCategory" name="category" maxlength="30" placeholder="e.g. Learning"></label>
+      </div>
+      <label class="field full-width">Notes <textarea id="taskNotes" name="notes" rows="3" maxlength="500" placeholder="Add useful context..."></textarea></label>
+      <fieldset class="subtask-fieldset"><legend>Subtasks</legend><div id="subtaskInputs"></div><button class="text-button" id="addSubtaskButton" type="button">+ Add a subtask</button></fieldset>
+      <div class="dialog-actions"><button class="secondary-button" id="cancelTaskButton" type="button">Cancel</button><button class="primary-button" type="submit">Save task</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+    <form id="settingsForm" method="dialog"><div class="dialog-header"><div><p class="eyebrow">PERSONALIZE</p><h2 id="settingsTitle">Timer settings</h2></div><button class="close-button" id="closeSettingsButton" type="button" aria-label="Close timer settings">×</button></div>
+      <div class="form-grid timer-settings-grid"><label class="field">Focus minutes <input id="focusMinutes" type="number" min="1" max="120" required></label><label class="field">Short break <input id="shortBreakMinutes" type="number" min="1" max="60" required></label><label class="field">Long break <input id="longBreakMinutes" type="number" min="1" max="90" required></label><label class="field">Sessions per cycle <input id="sessionsPerCycle" type="number" min="1" max="8" required></label></div>
+      <div class="dialog-actions"><button class="secondary-button" id="cancelSettingsButton" type="button">Cancel</button><button class="primary-button" type="submit">Save settings</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
